@@ -18,8 +18,15 @@
   <div id="status">Loading...</div>
   <canvas id="output"></canvas>
 
-  <!-- OpenCV.js - standard build (ORB, feature matching) -->
-  <script src="https://docs.opencv.org/4.8.0/opencv.js" async onload="onOpenCvReady()"></script>
+  <!-- OpenCV.js - must wait for onRuntimeInitialized before using cv -->
+  <script>
+    var Module = {
+      onRuntimeInitialized: function() {
+        if (typeof onOpenCvReady === 'function') onOpenCvReady();
+      }
+    };
+  </script>
+  <script src="https://docs.opencv.org/4.8.0/opencv.js" async></script>
   <!-- Babylon.js -->
   <script src="https://cdn.jsdelivr.net/npm/babylonjs@7.0.0/babylon.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@7.0.0/babylonjs.loaders.min.js"></script>

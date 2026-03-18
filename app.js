@@ -75,7 +75,7 @@ function processReference(refCanvas) {
     const src = cv.imread(refCanvas)
     const gray = new cv.Mat()
     cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY)
-    orb = new cv.ORB_create(500)
+    orb = cv.ORB_create(500)
     const kp = new cv.KeyPointVector()
     const desc = new cv.Mat()
     orb.detectAndCompute(gray, new cv.Mat(), kp, desc)
