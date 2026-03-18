@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Curved Image Tracking Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    canvas { position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; }
+    #status {
+      position: fixed; top: 10px; left: 10px; color: #0f0; font-family: monospace; font-size: 12px;
+      z-index: 100; background: rgba(0,0,0,0.7); padding: 8px 12px; border-radius: 6px;
+      pointer-events: none; max-width: 90%;
+    }
+  </style>
+</head>
+<body>
+  <div id="status">Loading...</div>
+  <canvas id="output"></canvas>
+
+  <!-- OpenCV.js - standard build (ORB, feature matching) -->
+  <script src="https://docs.opencv.org/4.8.0/opencv.js" async onload="onOpenCvReady()"></script>
+  <!-- Babylon.js -->
+  <script src="https://cdn.jsdelivr.net/npm/babylonjs@7.0.0/babylon.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@7.0.0/babylonjs.loaders.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
